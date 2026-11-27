@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create a beautiful, personalized wedding invitation website with your own photos." />
+  <title>Wedding-Hub — Invitation Website Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> EverAfter</a>
+    <span class="top-note">PERSONALIZED INVITATION STUDIO</span>
+    <button class="top-action" id="downloadBtn">Download website ↗</button>
+  </header>
+
+  <main class="builder">
+    <section class="editor">
+      <div class="intro">
+        <span class="eyebrow">YOUR STORY, BEAUTIFULLY TOLD</span>
+        <h1>Create your <em>invitation</em><br>website.</h1>
+        <p>Add your photos and wedding details. Your personal invitation website appears instantly on the right.</p>
+      </div>
+
+      <div class="step-heading"><span>01</span><div><h2>Your details</h2><p>Tell your guests who's celebrating.</p></div></div>
+      <div class="field-grid">
+        <label>Bride's name<input id="bride" value="Pooja Kumari" placeholder="e.g. Pooja Kumari"></label>
+        <label>Groom's name<input id="groom" value="Rakesh Kumar" placeholder="e.g. Rakesh Kumar"></label>
+        <label>Wedding date<input id="date" type="date" value="2026-11-30"></label>
+        <label>Venue<input id="venue" value="Hotel Persona" placeholder="Venue name"></label>
+        <label class="full">Venue address<input id="address" placeholder="City, address or Google Maps location"></label>
+        <label class="full">Welcome message<textarea id="message" rows="2">Together with our families, we invite you to celebrate the beginning of our forever.</textarea></label>
+      </div>
+
+      <div class="step-heading"><span>02</span><div><h2>Add your photos</h2><p>Upload couple photos, portraits or event pictures.</p></div></div>
+      <label class="upload-zone" for="photos">
+        <input id="photos" type="file" accept="image/*" multiple>
+        <span class="upload-icon">＋</span>
+        <strong>Choose your photos</strong>
+        <small>JPG, PNG or WEBP · Select multiple images</small>
+      </label>
+      <div id="photoList" class="photo-list"><span class="empty-photos">No photos added yet. Add at least one to personalize your invitation.</span></div>
+
+      <div class="step-heading"><span>03</span><div><h2>Your celebrations</h2><p>Add the events your guests should know about.</p></div></div>
+      <div id="events" class="events-editor">
+        <div class="event-row"><input class="event-name" value="Haldi Ceremony" aria-label="Event name"><input class="event-date" placeholder="Date & time" value="29 November · 11:00 AM" aria-label="Event date and time"><button class="remove-event" title="Remove event">×</button></div>
+        <div class="event-row"><input class="event-name" value="Mehendi Ceremony" aria-label="Event name"><input class="event-date" placeholder="Date & time" value="29 November · 5:00 PM" aria-label="Event date and time"><button class="remove-event" title="Remove event">×</button></div>
+        <div class="event-row"><input class="event-name" value="Wedding Ceremony" aria-label="Event name"><input class="event-date" placeholder="Date & time" value="30 November · 7:00 PM" aria-label="Event date and time"><button class="remove-event" title="Remove event">×</button></div>
+      </div>
+      <button class="add-event" id="addEvent">＋ Add another event</button>
+
+      <div class="step-heading"><span>04</span><div><h2>Choose your style</h2><p>Pick the look that feels like your celebration.</p></div></div>
+      <div class="theme-options">
+        <button class="theme active" data-theme="royal"><span class="swatch royal"></span><b>Royal maroon</b><small>Gold · Burgundy</small></button>
+        <button class="theme" data-theme="blush"><span class="swatch blush"></span><b>Blush romance</b><small>Pink · Cream</small></button>
+        <button class="theme" data-theme="sage"><span class="swatch sage"></span><b>Garden elegance</b><small>Sage · Ivory</small></button>
+      </div>
+      <div class="editor-bottom"><span>Preview updates automatically</span><button id="downloadBtn2">Download my invitation ↗</button></div>
+    </section>
+
+    <section class="preview-area">
+      <div class="preview-toolbar"><div><span class="live-dot"></span> LIVE PREVIEW</div><span>Desktop website · Responsive</span></div>
+      <div class="site-frame">
+        <div class="invitation" id="invitation">
+          <nav class="invite-nav"><span>✦ THE WEDDING OF ✦</span><span id="navNames">Pooja & Rakesh</span><span>30 · 11 · 2026</span></nav>
+          <section class="hero" id="hero">
+            <div class="hero-shade"></div>
+            <div class="hero-copy">
+              <span class="script">Two hearts, one beautiful story</span>
+              <h2><span id="heroBride">Pooja</span><i>&</i><span id="heroGroom">Rakesh</span></h2>
+              <div class="ornament">✧ ───── ❦ ───── ✧</div>
+              <p id="heroMessage">Together with our families, we invite you to celebrate the beginning of our forever.</p>
+              <div class="hero-date" id="heroDate">30 NOVEMBER 2026</div>
+              <a href="#details" class="discover">EXPLORE THE INVITATION ↓</a>
+            </div>
+          </section>
+          <section class="welcome section-pad">
+            <span class="script">With joyful hearts</span>
+            <h3>A celebration of <em>love</em></h3>
+            <p>Some moments become memories. Some people become family. We would be delighted to have you with us as we begin our forever.</p>
+            <div class="couple-line">♡ &nbsp; <span id="coupleNames">Pooja Kumari & Rakesh Kumar</span> &nbsp; ♡</div>
+          </section>
+          <section class="gallery section-pad" id="gallerySection">
+            <span class="eyebrow">A FEW FAVOURITE MOMENTS</span><h3>Our little <em>gallery</em></h3>
+            <div class="gallery-grid" id="galleryGrid"><div class="gallery-placeholder">Your beautiful photos will appear here</div></div>
+          </section>
+          <section class="events-section section-pad" id="details">
+            <span class="eyebrow">SAVE THE DATES</span><h3>Wedding <em>celebrations</em></h3>
+            <div id="previewEvents" class="preview-events"></div>
+          </section>
+          <section class="venue-section section-pad">
+            <span class="script">We can't wait to celebrate with you</span>
+            <h3>Meet us at <em>the venue</em></h3>
+            <div class="venue-card"><span class="venue-icon">⌖</span><h4 id="previewVenue">Hotel Persona</h4><p id="previewAddress">Our celebration venue</p><a id="mapLink" href="https://maps.google.com" target="_blank" rel="noopener">VIEW LOCATION ↗</a></div>
+          </section>
+          <footer class="invite-footer"><div class="footer-flower">❀</div><h3>With love,</h3><p id="footerNames">Pooja & Rakesh</p><span>WE LOOK FORWARD TO CELEBRATING WITH YOU</span></footer>
+        </div>
+      </div>
+      <p class="preview-hint">This is a live preview. Upload photos and edit the details to make it yours.</p>
+    </section>
+  </main>
+  <div class="toast" id="toast">Your invitation website is ready to download.</div>
+  <script src="script.js"></script>
+</body>
+</html>
